@@ -5,6 +5,7 @@
 - 技术栈：Next.js 14（App Router）+ Tailwind CSS + Supabase（Auth + Postgres + RLS）+ Vercel
 - 小组代码（应用内）：`team-01`
 - 线上地址：见下方「部署」一节
+- 部署操作单：见 **[docs/deploy-guide.md](docs/deploy-guide.md)**（含建库、环境变量、自定义域名的 CNAME / TXT 记录、常见报错）
 
 ## 一、完成的功能
 
@@ -48,7 +49,7 @@ lib/
   supabaseClient.js        真实 Supabase 客户端 / 演示模式切换
   demoStore.js             演示模式下的本地数据层
 supabase/schema.sql        建表 + RLS 权限规则
- docs/                      分工卡、AI 约定卡、验收记录、最终报告
+docs/                      分工卡、AI 约定卡、验收记录、最终报告、部署指南
 ```
 
 ## 四、分支与提交约定
@@ -59,6 +60,11 @@ supabase/schema.sql        建表 + RLS 权限规则
 
 ## 五、部署
 
-Vercel 导入本仓库，在 Environment Variables 里填 `NEXT_PUBLIC_SUPABASE_URL`、`NEXT_PUBLIC_SUPABASE_ANON_KEY`、`AI_API_KEY`、`AI_BASE_URL`、`AI_MODEL`，然后 Deploy。
+1. Vercel 导入本仓库；**Production Branch 先选 `work`**（`main` 目前只有 README，选它会构建出一个空项目）。
+2. Environment Variables 填：`NEXT_PUBLIC_SUPABASE_URL`、`NEXT_PUBLIC_SUPABASE_ANON_KEY`、`AI_API_KEY`、`AI_BASE_URL`、`AI_MODEL`。
+3. Deploy；改过环境变量必须 Redeploy 才生效。
+4. 验收通过后把 `work → main` 的发布 PR 合并，再把 Production Branch 改回 `main`。
 
 > `AI_API_KEY` 只在服务端使用，不要加 `NEXT_PUBLIC_` 前缀，也不要写进仓库。
+
+逐步细节与常见报错处理见 [docs/deploy-guide.md](docs/deploy-guide.md)。
